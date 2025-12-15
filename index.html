@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>متجر المنتجات الرقمية | Digital Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; background:#f5f6fa; color:#333;}
+    header {background:linear-gradient(135deg,#6a11cb,#2575fc); color:#fff; padding:30px; text-align:center;}
+    nav {background:#1f3c88; padding:10px; text-align:center;}
+    nav a, select {color:white; margin:0 10px; text-decoration:none; font-weight:bold; background:none; border:none; font-size:16px;}
+    .container {padding:20px; max-width:1100px; margin:auto;}
+    .products {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;}
+    .product {background:white; border-radius:10px; padding:15px; box-shadow:0 4px 8px rgba(0,0,0,0.1); text-align:center;}
+    .price {font-size:20px; color:#2575fc; margin:10px 0;}
+    button {background:#2575fc; color:white; border:none; padding:10px 15px; border-radius:6px; cursor:pointer; font-size:16px;}
+    footer {background:#1f3c88; color:white; text-align:center; padding:15px; margin-top:30px;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">متجر المنتجات الرقمية</h1>
+  <p id="subtitle">بيع وشراء المنتجات الرقمية بسهولة</p>
+</header>
+
+<nav>
+  <a href="#products" id="navProducts">المنتجات</a>
+  <a href="#about" id="navAbout">من نحن</a>
+  <a href="#contact" id="navContact">اتصل بنا</a>
+  <select onchange="changeLang(this.value)">
+    <option value="ar">العربية</option>
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+  </select>
+</nav>
+
+<div class="container" id="products">
+  <h2 id="productsTitle">المنتجات</h2>
+  <div class="products">
+    <div class="product">
+      <h3 id="p1">كتاب إلكتروني</h3>
+      <p id="p1d">كتاب رقمي احترافي</p>
+      <div class="price">10$</div>
+      <button onclick="pay()" id="buy">شراء الآن</button>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="about">
+  <h2 id="aboutTitle">من نحن</h2>
+  <p id="aboutText">منصة مجانية لبيع المنتجات الرقمية مع الدفع الإلكتروني.</p>
+</div>
+
+<div class="container" id="contact">
+  <h2 id="contactTitle">اتصل بنا</h2>
+  <p>Email: support@digitalstore.com</p>
+</div>
+
+<footer>
+  <p>© 2025 Digital Store</p>
+</footer>
+
+<script>
+function pay(){alert('متجر مجاني – يمكنك ربط PayPal أو Stripe للدفع الإلكتروني');}
+
+function changeLang(lang){
+  document.documentElement.dir = lang==='ar'?'rtl':'ltr';
+  const t = {
+    ar:{title:'متجر المنتجات الرقمية',subtitle:'بيع وشراء المنتجات الرقمية بسهولة',products:'المنتجات',about:'من نحن',contact:'اتصل بنا',p1:'كتاب إلكتروني',p1d:'كتاب رقمي احترافي',buy:'شراء الآن',aboutText:'منصة مجانية لبيع المنتجات الرقمية مع الدفع الإلكتروني.'},
+    fr:{title:'Boutique Digitale',subtitle:'Vente de produits digitaux facilement',products:'Produits',about:'À propos',contact:'Contact',p1:'E-book',p1d:'Livre numérique professionnel',buy:'Acheter',aboutText:'Plateforme gratuite avec paiement en ligne.'},
+    en:{title:'Digital Store',subtitle:'Sell digital products easily',products:'Products',about:'About',contact:'Contact',p1:'E-book',p1d:'Professional digital book',buy:'Buy Now',aboutText:'Free platform with online payment.'}
+  };
+  const L=t[lang];
+  title.innerText=L.title; subtitle.innerText=L.subtitle; productsTitle.innerText=L.products;
+  navProducts.innerText=L.products; navAbout.innerText=L.about; navContact.innerText=L.contact;
+  p1.innerText=L.p1; p1d.innerText=L.p1d; buy.innerText=L.buy;
+  aboutTitle.innerText=L.about; aboutText.innerText=L.aboutText; contactTitle.innerText=L.contact;
+}
+</script>
+
+</body>
+</html>
